@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>𝑌𝑂𝑆𝑆 𝑋 𝐶𝐻𝐸𝐴𝑇 STORE</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Tahoma', sans-serif;
+    background: linear-gradient(135deg, #1a0033, #3a0070);
+    color: #eee;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 950px;
+    margin: 20px auto;
+    background: rgba(50, 0, 70, 0.9);
+    border-radius: 25px;
+    box-shadow: 0 0 30px #a100ff;
+    padding: 30px;
+    direction: rtl;
+  }
+  .app {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #bb00ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 300px;
+    margin-bottom: 30px;
+  }
+  .screenshot-section {
+    background: linear-gradient(135deg, #00ff88, #00cc66);
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 0 40px #00ff88;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .screenshot-title {
+    color: #000;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #fff;
+  }
+  h2 {
+    color: #ff18d2;
+    font-size: 30px;
+    margin-bottom: 10px;
+    text-align: center;
+    text-shadow: 0 0 10px #ff18d2;
+  }
+  .prices {
+    color: #ff90ff;
+    font-size: 18px;
+    margin-bottom: 20px;
+    text-align: center;
+    line-height: 1.6;
+  }
+  .duration-selector {
+    margin-bottom: 20px;
+    width: 100%;
+  }
+  .duration-selector select {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 15px;
+    border: 2px solid #ff18d2;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+  }
+  .selected-price {
+    background: linear-gradient(45deg, #00ff88, #00cc66);
+    color: #000;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px #00ff88;
+    display: none;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+    width: 100%;
+  }
+  ul li {
+    font-size: 18px;
+    margin-bottom: 14px;
+    position: relative;
+    padding-right: 35px;
+    color: #ddd;
+  }
+  ul li::before {
+    content: '✔';
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: #ff18d2;
+    font-weight: bold;
+    font-size: 20px;
+  }
+  .button {
+    background: linear-gradient(45deg, #ff18d2, #a100ff);
+    color: white;
+    border: none;
+    text-align: center;
+    padding: 16px 24px;
+    border-radius: 25px;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 0 25px #ff18d2;
+    transition: all 0.3s ease;
+    user-select: none;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+    text-decoration: none;
+    display: block;
+  }
+  .button:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: scale(1.05);
+    box-shadow: 0 0 40px #ff90ff;
+  }
+  .button:disabled {
+    background: #666 !important;
+    color: #ccc !important;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .submit-btn {
+    background: linear-gradient(45deg, #00ff88, #00cc66) !important;
+    box-shadow: 0 0 30px #00ff88 !important;
+    font-size: 22px !important;
+  }
+  .submit-btn:hover:not(:disabled) {
+    box-shadow: 0 0 45px #00ff88 !important;
+  }
+  .submit-btn:disabled {
+    background: #444 !important;
+    box-shadow: none !important;
+  }
+  .screenshot-btn {
+    background: linear-gradient(45deg, #ff1818, #ff4444);
+    box-shadow: 0 0 35px #ff1818;
+    font-size: 24px;
+    padding: 20px;
+    border-radius: 30px;
+  }
+  .screenshot-btn:hover {
+    box-shadow: 0 0 50px #ff6666;
+    transform: scale(1.08);
+  }
+  .order-form {
+    width: 100%;
+    margin-top: 15px;
+    display: none;
+  }
+  .order-form input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 2px solid #ff18d2;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 16px;
+  }
+  .order-form input[type="text"]:focus {
+    outline: none;
+    border-color: #00ff88;
+    box-shadow: 0 0 15px #00ff88;
+  }
+  .payment-section {
+    background: rgba(0,0,0,0.3);
+    border-radius: 15px;
+    padding: 15px;
+    margin-top: 20px;
+    width: 100%;
+    color: #fff;
+    font-size: 18px;
+    user-select: text;
+  }
+  .status-message {
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+    text-align: center;
+    font-weight: bold;
+    display: none;
+  }
+  .status-success { background: rgba(0,255,0,0.2); color: #0f0; border: 1px solid #0f0; }
+  .status-error { background: rgba(255,0,0,0.2); color: #f00; border: 1px solid #f00; }
+</style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- ✅ قسم ارسال السكرين شوت منفصل في الأعلى -->
+    <div class="screenshot-section">
+      <div class="screenshot-title">📸 ارسال سكرين شوت الدفع</div>
+      <p style="color: #000; font-size: 18px; font-weight: bold; margin-bottom: 20px;">
+        بعد الدفع اضغط هنا مباشرة 👇
+      </p>
+      <a href="https://t.me/YOSSXPANEL" target="_blank" class="button screenshot-btn">
+        🚀 ابعت السكرين دلوقتي!
+      </a>
+    </div>
+
+    <!-- رسائل الحالة -->
+    <div id="status-message" class="status-message"></div>
+
+    <!-- Drip Client APK Mod -->
+    <div class="app" id="drip-client">
+      <h2>Drip Client APK MOD</h2>
+      <div class="prices">
+        <div>يوم: 60 جنيه</div>
+        <div>أسبوع: 300 جنيه</div>
+        <div>15 يوم: 500 جنيه</div>
+        <div>شهر: 800 جنيه</div>
+      </div>
+      
+      <div class="duration-selector">
+        <select id="drip-duration" onchange="updatePrice('drip')">
+          <option value="">اختر المدة</option>
+          <option value="1|60">يوم - 60 جنيه</option>
+          <option value="7|300">أسبوع - 300 جنيه</option>
+          <option value="15|500">15 يوم - 500 جنيه</option>
+          <option value="30|800">شهر - 800 جنيه</option>
+        </select>
+      </div>
+      
+      <div id="drip-selected-price" class="selected-price"></div>
+      
+      <ul>
+        <li>مميزات مميزة</li>
+        <li>سهولة الاستخدام</li>
+        <li>تحديثات مستمرة</li>
+        <li>دعم فني مباشر</li>
+      </ul>
+      
+      <div class="order-form" id="drip-order-form">
+        <input type="text" id="drip-username" placeholder="اسمك أو الـ User ID" oninput="checkForm('drip')">
+        <button class="button submit-btn" id="drip-submit-btn" onclick="submitOrder('drip')" disabled>📤 إرسال الطلب</button>
+      </div>
+      
+      <button class="button" id="drip-buy-btn" onclick="showOrderForm('drip')" disabled>شراء الآن</button>
+    </div>
+
+    <!-- Pato Team APK Mod -->
+    <div class="app" id="pato-team">
+      <h2>Pato Team APK MOD</h2>
+      <div class="prices">
+        <div>أسبوع: 300 جنيه</div>
+        <div>15 يوم: 500 جنيه</div>
+        <div>شهر: 700 جنيه</div>
+      </div>
+      
+      <div class="duration-selector">
+        <select id="pato-duration" onchange="updatePrice('pato')">
+          <option value="">اختر المدة</option>
+          <option value="7|300">أسبوع - 300 جنيه</option>
+          <option value="15|500">15 يوم - 500 جنيه</option>
+          <option value="30|700">شهر - 700 جنيه</option>
+        </select>
+      </div>
+      
+      <div id="pato-selected-price" class="selected-price"></div>
+      
+      <ul>
+        <li>مميزات مميزة</li>
+        <li>سهولة الاستخدام</li>
+        <li>تحديثات مستمرة</li>
+        <li>دعم فني مباشر</li>
+      </ul>
+      
+      <div class="order-form" id="pato-order-form">
+        <input type="text" id="pato-username" placeholder="اسمك أو الـ User ID" oninput="checkForm('pato')">
+        <button class="button submit-btn" id="pato-submit-btn" onclick="submitOrder('pato')" disabled>📤 إرسال الطلب</button>
+      </div>
+      
+      <button class="button" id="pato-buy-btn" onclick="showOrderForm('pato')" disabled>شراء الآن</button>
+    </div>
+
+    <!-- وسائل الدفع -->
+    <div class="app" id="payment-methods">
+      <h2>🤑 وسائل الدفع</h2>
+      <div class="payment-section">
+        <div style="margin-bottom: 15px;">
+          <div style="font-weight: bold; color: #ff18d2; font-size: 20px; margin-bottom: 5px;">
+            𝑌𝑂𝑆𝑆 𝑋 𝐶𝐻𝐸𝐴𝑇<br>𝐕𝐎𝐃𝐀𝐅𝐎𝐍𝐄 𝐂𝐀𝐒𝐻
+          </div>
+          <div>01066191808</div>
+          <a href="tel:*9*7*01066191808#" class="button" style="text-decoration:none; display:block; margin-top:10px;">💰 حول فلوس دلوقتي</a>
+        </div>
+        <div>
+          <div style="font-weight: bold; color: #ff18d2; font-size: 20px; margin-bottom: 5px;">
+            𝑌𝑂𝑆𝑆 𝑋 𝐶𝐻𝐸𝐴𝑇<br>INSTA PAY
+          </div>
+          <div>01090810670</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  let currentOrders = JSON.parse(localStorage.getItem('yossOrders')) || [];
+
+  function updatePrice(appName) {
+    const select = document.getElementById(appName + '-duration');
+    const priceDiv = document.getElementById(appName + '-selected-price');
+    const buyBtn = document.getElementById(appName + '-buy-btn');
+    
+    if (select.value) {
+      const [days, price] = select.value.split('|');
+      priceDiv.textContent = `${days} أيام - ${price} جنيه`;
+      priceDiv.style.display = 'block';
+      buyBtn.disabled = false;
+      checkForm(appName);
+    } else {
+      priceDiv.style.display = 'none';
+      buyBtn.disabled = true;
+      checkForm(appName);
+    }
+  }
+
+  function checkForm(appName) {
+    const username = document.getElementById(appName + '-username').value.trim();
+    const duration = document.getElementById(appName + '-duration').value;
+    const submitBtn = document.getElementById(appName + '-submit-btn');
+    
+    if (username && duration) {
+      submitBtn.disabled = false;
+    } else {
+      submitBtn.disabled = true;
+    }
+  }
+
+  function showOrderForm(appName) {
+    const form = document.getElementById(appName + '-order-form');
+    const buyBtn = document.getElementById(appName + '-buy-btn');
+    form.style.display = 'block';
+    buyBtn.style.display = 'none';
+    checkForm(appName);
+  }
+
+  function submitOrder(appName) {
+    const username = document.getElementById(appName + '-username').value.trim();
+    const durationSelect = document.getElementById(appName + '-duration');
+    
+    if (!username) {
+      showStatus('⚠️ يرجى كتابة اسمك أو User ID', 'error');
+      return;
+    }
+    
+    if (!durationSelect.value) {
+      showStatus('⚠️ يرجى اختيار المدة', 'error');
+      return;
+    }
+    
+    const [days, price] = durationSelect.value.split('|');
+    
+    const order = {
+      id: Date.now(),
+      app: appName,
+      username: username,
+      duration: days + ' أيام',
+      price: price + ' جنيه',
+      status: 'معلق',
+      timestamp: new Date().toLocaleString('ar-EG')
+    };
+    
+    currentOrders.unshift(order);
+    localStorage.setItem('yossOrders', JSON.stringify(currentOrders));
+    
+    // Reset form
+    document.getElementById(appName + '-username').value = '';
+    document.getElementById(appName + '-duration').value = '';
+    document.getElementById(appName + '-selected-price').style.display = 'none';
+    document.getElementById(appName + '-order-form').style.display = 'none';
+    document.getElementById(appName + '-buy-btn').style.display = 'block';
+    document.getElementById(appName + '-buy-btn').disabled = true;
+    
+    showStatus('✅ تم إرسال طلبك بنجاح! 🚀 ابعت السكرين شوت الأحمر في الأعلى دلوقتي!', 'success');
+    
+    // Open telegram after 1 second
+    setTimeout(() => {
+      window.open('https://t.me/YOSSXPANEL', '_blank');
+    }, 1000);
+  }
+
+  function showStatus(message, type) {
+    const statusDiv = document.getElementById('status-message');
+    statusDiv.textContent = message;
+    statusDiv.className = `status-message status-${type}`;
+    statusDiv.style.display = 'block';
+    
+    setTimeout(() => {
+      statusDiv.style.display = 'none';
+    }, 5000);
+  }
+</script>
+</body>
+</html>
